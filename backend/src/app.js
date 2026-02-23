@@ -2,7 +2,7 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-import express from "express";
+import express, { application } from "express";
 import cors from "cors";
 import helmet from "helmet";
 
@@ -13,14 +13,17 @@ const app = express();
 // ======================
 app.use(helmet());
 
+console.log("CLIENT_URL:", process.env.CLIENT_URL);
+console.log("FRONTEND_URL:", process.env.FRONTEND_URL);
+
 // ======================
 // CORS Configuration
 // ======================
 app.use(
   cors({
     origin: [
-      process.env.CLIENT_URL || "http://localhost:3000",
-      process.env.FRONTEND_URL || "http://localhost:5000",
+      process.env.CLIENT_URL,
+      process.env.FRONTEND_URL,
     ],
     credentials: true,
   })
@@ -46,9 +49,11 @@ app.get("/", (req, res) => {
 // Routes
 // ======================
 import authRoutes from "./routers/auth.routers.js";
-import clientRouter from "./routers/client.router.js";
+import applicationRouter from "./routers/applicationRouter.router.js";
+import jobRouter from './routers/job.router.js'
 app.use("/api/auth", authRoutes);
-app.use("/api", clientRouter);
+app.use("/api", applicationRouter);
+app.use("/api/jobs", jobRouter);
 
 // ======================
 // 404 Handler
