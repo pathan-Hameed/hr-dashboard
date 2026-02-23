@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Drawer,
   List,
@@ -35,14 +35,9 @@ export default function Sidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
 
-  const handlePostJob = (e) => {
-    e.preventDefault();
-    navigate('/job')
-  }
-
   const onLogout = () => {
     localStorage.removeItem("token");
-    navigate("/");
+    navigate("/login");
   };
 
   const drawerWidth = isMobile
@@ -57,6 +52,7 @@ export default function Sidebar() {
       <Box sx={{ overflow: "hidden" }}>
         <List>
           <ListItem disablePadding>
+            <Link to={'/'}>
             <ListItemButton>
               <ListItemIcon>
                 <DashboardIcon />
@@ -65,6 +61,7 @@ export default function Sidebar() {
                 <ListItemText primary="Dashboard" />
               )}
             </ListItemButton>
+              </Link>
           </ListItem>
 
           <ListItem disablePadding>
@@ -79,14 +76,16 @@ export default function Sidebar() {
           </ListItem>
 
           <ListItem disablePadding>
+            <Link to={'/job'}>
             <ListItemButton>
               <ListItemIcon>
-                <AttachMoney onClick={handlePostJob}/>
+                <AttachMoney />
               </ListItemIcon>
               {(isMobile || hovered) && (
                 <ListItemText primary="Post Job" />
               )}
             </ListItemButton>
+              </Link>
           </ListItem>
 
           <ListItem disablePadding>

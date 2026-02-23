@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { apiRequest } from "../utils/api.js";
 import { useNavigate, Link } from "react-router-dom";
 import { Paper, Typography, TextField, Button } from "@mui/material";
@@ -29,7 +29,7 @@ const Login = () => {
 
       localStorage.setItem("token", data.token);
 
-      navigate("/dashboard");
+      navigate("/");
 
     } catch (err) {
       setError(err.message);

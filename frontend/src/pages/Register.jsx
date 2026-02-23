@@ -28,7 +28,7 @@ const Register = () => {
 
       await apiRequest("/auth/register", "POST", form);
 
-      navigate("/"); // go to login after register
+      navigate("/login"); // go to login after register
 
     } catch (err) {
       setError(err.message);
@@ -84,7 +84,7 @@ const Register = () => {
 
         <Typography className="text-center mt-4 text-sm">
           Already have an account?{" "}
-          <Link to="/" className="text-purple-600 font-medium">
+          <Link to="/login" className="text-purple-600 font-medium">
             Login
           </Link>
         </Typography>
