@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
-import PostJob from "./pages/PostJob.jsx";
+import PostJob from "./pages/JobPostPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import HRDashboard from "./pages/HRDashboard.jsx";
 
